@@ -4,7 +4,6 @@ All notable changes to `fast-cache` are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-
 ## [0.9.1] - 2026-11-22
 
 ### Fixed
@@ -72,7 +71,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `TestFactoryReturningNone` rewritten: it previously asserted that a `None`
   factory result re-ran the factory, which contradicted the same behaviour
   `cache_method` documents and tests.
-
 
 ## [0.8.0] - 2026-10-23
 
