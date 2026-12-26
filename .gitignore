@@ -5,6 +5,8 @@ __pycache__/
 dist/
 build/
 .pytest_cache/
+.venv/
+venv/
 *.json
 .DS_Store
 

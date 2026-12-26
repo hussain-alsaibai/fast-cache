@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](fast_cache.py)
 [![CI](https://github.com/hussain-alsaibai/fast-cache/actions/workflows/ci.yml/badge.svg)](https://github.com/hussain-alsaibai/fast-cache/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.8.0-blue)](https://github.com/hussain-alsaibai/fast-cache)
+[![Version](https://img.shields.io/badge/version-0.9.1-blue)](https://github.com/hussain-alsaibai/fast-cache)
 
 **Zero-dependency, high-performance in-memory cache for Python.** LRU + TTL + memory limits + stats in a single file. No Redis, no setup — just import and cache.
 

@@ -5,8 +5,8 @@
 
 ## Identity
 - **Package:** `fast-cache`
-- **Latest version:** 0.7.0
-- **Python:** 3.10+
+- **Latest version:** 0.9.1
+- **Python:** 3.8+
 - **Dependencies:** 0
 - **Repo:** https://github.com/hussain-alsaibai/fast-cache
 - **License:** MIT
