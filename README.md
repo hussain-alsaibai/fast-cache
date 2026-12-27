@@ -33,7 +33,9 @@ Perfect for AI agents that need to cache LLM responses, embeddings, intermediate
 
 ```bash
 # From GitHub (recommended -- not yet on PyPI)
-pip install git+https://github.com/hussain-alsaibai/fast-cache.git
+pip install https://github.com/hussain-alsaibai/fast-cache/releases/download/v0.9.1/fast_cache-0.9.1-py3-none-any.whl
+# or, from source (needs git + a build step):
+# pip install git+https://github.com/hussain-alsaibai/fast-cache.git
 ```
 
 Or copy `fast_cache.py` — it's one file, no dependencies.

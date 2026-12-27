@@ -10,6 +10,7 @@
 - **Dependencies:** 0
 - **Repo:** https://github.com/hussain-alsaibai/fast-cache
 - **License:** MIT
+- **Install:** `pip install https://github.com/hussain-alsaibai/fast-cache/releases/download/v0.9.1/fast_cache-0.9.1-py3-none-any.whl`
 
 ## What it solves
 Cache LLM responses, embeddings, intermediate results, and session state
