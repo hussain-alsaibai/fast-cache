@@ -18,26 +18,19 @@ without Redis or external infrastructure. Drop-in replacement for
 `cachetools.LRUCache` with TTL + memory cap + thread safety + async.
 
 ## Public API
-- `Cache(maxsize=1000, ttl=3600, max_memory_mb=None)` — primary cache
+- `Cache(maxsize=None, ttl=None, maxmemory=None, evict_callback=None, thread_safe=True)` — primary cache. `maxmemory` is a **byte** budget, not megabytes.
 - `cache.set(key, value, ttl=None)` — store
 - `cache.get(key, default=None)` — fetch, refreshes LRU
 - `cache.mget(keys)` / `cache.mset({k: v})` — batch ops
-- `cache.evict_oldest()` / `cache.evict_by_pattern(regex)` — selective prune
+- `cache.evict_oldest()` / `cache.evict_by_pattern(pattern)` — selective prune
 - `cache.peek(key)` — read TTL+size without touching LRU order
-- `cache.stats()` — hit rate, misses, evictions
+- `cache.stats` — **property**, not a method. Returns a `CacheStats` with `.hits`, `.misses`, `.hit_rate`, `.evictions`, `.expirations`, `.total_requests` and `.to_dict()`.
 - `cache.save(path)` / `Cache.load(path)` — JSON persistence
 - `CacheAsync(...)` — full async wrapper
 - `cache_method(cache, *, ttl=None, prefix='', key_fn=None)` — decorator that caches a method's return value on an existing `Cache` or `CacheAsync` (v0.7.0+). Works on sync + async methods. SHA-256-based deterministic keying, preserves `__name__`/`__doc__`, caches `None`/`0`/`""`/`False` correctly.
-
-## Semantic mode (v0.5.1+)
-```python
-from fast_cache import Cache
-cache = Cache(semantic=True)  # paraphrase-tolerant keys
-cache.set("What is the capital of France?", "Paris")
-cache.get("France's capital city?")  # "Paris" — same cache slot
-```
-Uses SimHash over normalized tokens — no embedding model required.
-Free, fast, ~5x better hit rate on paraphrase queries vs exact match.
+- `get_or_set(key, factory, ttl=None)` — single-flight loader (v0.7.0+): N concurrent misses share one factory call.
+- `SwrCache(inner, *, swr_window=0.0, ...)` / `namespaced(...)` — stale-while-revalidate and key namespacing (v0.8.0+). These live in the `_v080` sidecar module (`from _v080 import SwrCache`), not in the top-level namespace.
+- `SingleFlightCache(cache)` — the older per-key-lock single-flight loader (v0.7.2+). Lives in the `fast_cache_v072` sidecar module.
 
 ## Quick start
 ```python
@@ -45,8 +38,16 @@ from fast_cache import Cache
 cache = Cache(maxsize=10_000, ttl=3600)
 cache.set("user:42", {"name": "alice"})
 print(cache.get("user:42"))
-print(cache.stats())  # {"hits": 1, "misses": 0, "hit_rate": 1.0}
+print(cache.stats.hit_rate)   # `stats` is a property: 0.0 - 1.0
 ```
+
+## There is no semantic mode
+Earlier versions of this file advertised a `semantic=True` constructor argument that
+matches paraphrases by SimHash. **It was never implemented** — `Cache(semantic=True)`
+raises `TypeError: Cache.__init__() got an unexpected keyword argument 'semantic'`,
+and there is no SimHash code anywhere in the package. The claim is removed rather
+than corrected because there is nothing to correct it to. For paraphrase-tolerant
+caching use a sibling project that really does it (see below).
 
 ## Thread/async safety
 - Thread-safe via `threading.RLock` for sync ops
