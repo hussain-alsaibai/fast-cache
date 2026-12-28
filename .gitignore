@@ -10,3 +10,7 @@ venv/
 *.json
 .DS_Store
 
+
+# uv lockfile. This repo is a library built with pip in CI; the lockfile
+# is a local artifact of running uv locally and was never tracked here.
+uv.lock
