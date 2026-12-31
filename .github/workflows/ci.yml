@@ -16,4 +16,16 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install pytest
-      - run: python -m pytest test_fast_cache.py test_fast_cache_v071.py test_fast_cache_v072.py test_v080_swr.py test_version_consistency.py tests/test_v060_metrics.py tests/test_v070_cache_method.py tests/test_v073_staticmethod_py38.py tests/test_readme_consistency.py -v
+      # Collect by pattern, not by filename. The old step listed every
+      # file, and five test files were written, run, and then not added to
+      # that list -- so they passed locally while CI never saw them:
+      # test_changelog_order.py, test_release_artifact.py,
+      # tests/test_v090_expiry_accounting.py, tests/test_v091_async_none.py
+      # and tests/test_version_surfaces.py. That is 28 tests that guarded
+      # real regressions (expired-entry accounting, cached-None in the
+      # async path, version drift across README/llms.txt/CHANGELOG) and
+      # none of them ran in CI.
+      #
+      # A file whose name starts with `test_` now runs without another
+      # edit. To exclude one, use `--ignore=test_x.py` and say why here.
+      - run: python -m pytest -v
